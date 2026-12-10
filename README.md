@@ -4,8 +4,6 @@ MATLAB/Simulink project for modeling and controlling a two-axis gimbal mounted o
 
 The model computes the line of sight (LOS) from a moving UAV to a moving ground target, transforms the target direction into the UAV body frame, and controls the gimbal azimuth and elevation to maintain target tracking despite UAV attitude motion, sensor noise, actuator dynamics, and attitude disturbances.
 
-<!-- CHANGED!!!! -->
-
 The model also implements Kalman filtering for LOS angle and angular-rate estimation, as well as model-based sensor fusion combining encoder and gyroscope measurements to estimate the actual gimbal orientation, angular velocity, and gyroscope bias.
 
 ---
@@ -19,11 +17,9 @@ The simulation includes:
 - World-to-body coordinate transformation
 - LOS azimuth and elevation calculation
 - Angular measurement noise
-<!-- CHANGED!!!! -->
 - Kalman filtering for LOS angle and angular-rate estimation
 - Encoder and gyroscope sensor modeling
 - Model-based sensor fusion and gyroscope bias estimation
-<!-- CHANGED!!!! -->
 - Independent azimuth and elevation PID controllers
 - Two-axis rotational gimbal dynamics
 - Torque, angular-rate, and angular-position constraints
@@ -33,8 +29,6 @@ The simulation includes:
 ---
 
 ## Simulink Model
-
-<!-- CHANGED!!!! -->
 
 The simulation can be divided conceptually into six stages:
 
