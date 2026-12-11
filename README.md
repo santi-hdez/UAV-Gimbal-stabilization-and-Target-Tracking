@@ -107,8 +107,7 @@ The filters are implemented explicitly using MATLAB Function blocks and operate 
 For each axis, the state vector is defined as
 
 $$
-\mathbf{x}_k =
-\begin{pmatrix}
+\mathbf{x}_k = \begin{pmatrix}
 \theta_k \\
 \omega_k
 \end{pmatrix}
@@ -122,15 +121,13 @@ where:
 Assuming approximately constant angular velocity between consecutive measurements, the discrete-time state evolution is described by
 
 $$
-\mathbf{x}_k =
-\mathbf{F}\mathbf{x}_{k-1}+\mathbf{w}_k
+\mathbf{x}_k = \mathbf{F}\mathbf{x}_{k-1}+\mathbf{w}_k
 $$
 
 with the state transition matrix
 
 $$
-\mathbf{F} =
-\begin{pmatrix}
+\mathbf{F} = \begin{pmatrix}
 1 & T \\
 0 & 1
 \end{pmatrix}
@@ -151,8 +148,7 @@ $$
 where
 
 $$
-\mathbf{H} =
-\begin{pmatrix}
+\mathbf{H} = \begin{pmatrix}
 1 & 0
 \end{pmatrix}
 $$
@@ -170,9 +166,7 @@ Although only the LOS angle is directly measured, the angular velocity can be es
 Deviations from the constant-angular-velocity assumption are modeled through continuous-time white angular acceleration noise. The corresponding discrete process noise covariance matrix is
 
 $$
-\mathbf{Q} =
-q
-\begin{pmatrix}
+\mathbf{Q} = q\begin{pmatrix}
 T^3/3 & T^2/2 \\
 T^2/2 & T
 \end{pmatrix}
@@ -193,54 +187,41 @@ where $\sigma_z$ is the assumed standard deviation of the angular measurement no
 At each time step, the state vector and its associated covariance matrix are predicted according to
 
 $$
-\hat{\mathbf{x}}_{k|k-1}
-=
-\mathbf{F}\hat{\mathbf{x}}_{k-1|k-1}
+\hat{\mathbf{x}}_{k\mid k-1} = \mathbf{F}\hat{\mathbf{x}}_{k-1\mid k-1}
 $$
 
 $$
-\mathbf{P}_{k|k-1}
-=
-\mathbf{F}\mathbf{P}_{k-1|k-1}\mathbf{F}^T
-+\mathbf{Q}
+\mathbf{P}_{k\mid k-1} = \mathbf{F}\mathbf{P}_{k-1\mid k-1}\mathbf{F}^T+\mathbf{Q}
 $$
 
 The innovation, representing the difference between the measured and predicted observations, is calculated as
 
 $$
-\mathbf{e}_k =
-\mathbf{z}_k-\mathbf{H}\hat{\mathbf{x}}_{k|k-1}
+\mathbf{e}_k = \mathbf{z}_k-\mathbf{H}\hat{\mathbf{x}}_{k\mid k-1}
 $$
 
 The Kalman gain is then calculated according to
 
 $$
-\mathbf{K}_k =
-\mathbf{P}_{k|k-1}\mathbf{H}^T
-\left(
-\mathbf{H}\mathbf{P}_{k|k-1}\mathbf{H}^T
-+\mathbf{R}
-\right)^{-1}
+\mathbf{K}_k = \mathbf{P}_{k\mid k-1}\mathbf{H}^T
+\left(\mathbf{H}\mathbf{P}_{k\mid k-1}\mathbf{H}^T+\mathbf{R}\right)^{-1}
 $$
 
-where $\mathbf{R}$ denotes the measurement noise covariance, which is a scalar for the LOS Kalman filters.
+where $\mathbf{R}$ denotes the measurement noise covariance, which is a scalar for each individual LOS Kalman filter.
 
 The predicted state is corrected using the innovation:
 
 $$
-\hat{\mathbf{x}}_{k|k}
-=
-\hat{\mathbf{x}}_{k|k-1}
-+\mathbf{K}_k\mathbf{e}_k
+\hat{\mathbf{x}}_{k\mid k} = \hat{\mathbf{x}}_{k\mid k-1}+\mathbf{K}_k\mathbf{e}_k
 $$
 
 The state covariance matrix is updated using the Joseph formulation:
 
 $$
 \begin{aligned}
-\mathbf{P}_{k|k} = {}&
+\mathbf{P}_{k\mid k} = {}&
 (\mathbf{I}-\mathbf{K}_k\mathbf{H})
-\mathbf{P}_{k|k-1}
+\mathbf{P}_{k\mid k-1}
 (\mathbf{I}-\mathbf{K}_k\mathbf{H})^T \\
 &+\mathbf{K}_k\mathbf{R}\mathbf{K}_k^T
 \end{aligned}
