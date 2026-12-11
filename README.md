@@ -222,8 +222,7 @@ $$
 \mathbf{P}_{k\mid k} = {}&
 (\mathbf{I}-\mathbf{K}_k\mathbf{H})
 \mathbf{P}_{k\mid k-1}
-(\mathbf{I}-\mathbf{K}_k\mathbf{H})^T \\
-&+\mathbf{K}_k\mathbf{R}\mathbf{K}_k^T
+(\mathbf{I}-\mathbf{K}_k\mathbf{H})^T+\mathbf{K}_k\mathbf{R}\mathbf{K}_k^T
 \end{aligned}
 $$
 
